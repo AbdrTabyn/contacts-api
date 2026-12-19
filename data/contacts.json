@@ -43,5 +43,14 @@
     "group": "work",
     "createdAt": "2026-12-19T10:00:00.000Z",
     "updatedAt": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "id": "0a96912f-1387-417d-8ec1-682308169c32",
+    "name": "Alisher",
+    "email": "alisher@example.com",
+    "phone": "+77019999999",
+    "group": "work",
+    "createdAt": "2026-12-19T11:44:15.285Z",
+    "updatedAt": "2026-12-19T11:47:37.038Z"
   }
 ]

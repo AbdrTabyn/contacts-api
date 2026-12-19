@@ -1,26 +1,31 @@
 const http = require('http');
-const PORT = process.env.PORT || 3000;
+const router = require('./router');
+const { sendJson } = require('./utils');
 
-const server = http.createServer((req, res) => {
-    res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8'
+const PORT = process.env.PORT || 3000;
+const server = http.createServer(async (req, res) => {
+    const start = Date.now();
+
+    res.on('finish', () => {
+        const duration = Date.now() - start;
+
+        console.log(
+            `[${new Date().toISOString()}] ${req.method} ${req.url} ${res.statusCode} - ${duration}ms`
+        );
     });
 
-    res.end(JSON.stringify({
-        name: "Abdurrakhim Yestaiuly",
-        group: "SE-2532",
-        variant: 8,
-        resource: "Contacts",
-        endpoints: [
-            "GET /",
-            "GET /api/contacts",
-            "GET /api/contacts/:id",
-            "POST /api/contacts",
-            "PUT /api/contacts/:id",
-            "PATCH /api/contacts/:id",
-            "DELETE /api/contacts/:id"
-        ]
-    }));
+    try {
+        await router(req, res);
+    } catch (error) {
+        console.error(error);
+
+        sendJson(res, 500, {
+            error: {
+                status: 500,
+                message: "Internal server error"
+            }
+        });
+    }
 });
 
 server.listen(PORT, () => {
