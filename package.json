@@ -1,0 +1,13 @@
+{
+  "name": "contacts-api",
+  "version": "1.0.0",
+  "description": "REST API for managing contacts",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "author": "Abdurrakhim Yestaiuly",
+  "license": "ISC",
+  "type": "commonjs"
+}
