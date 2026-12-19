@@ -1,6 +1,7 @@
 const { readAll, writeAll } = require('./storage');
 const { sendJson, readBody } = require('./utils');
 const { randomUUID } = require('crypto');
+const { validateContact } = require('./validate');
 
 async function getContacts(req, res, url) {
     let contacts = await readAll();
@@ -35,6 +36,17 @@ async function getContact(req, res, id) {
 
 async function createContact(req, res) {
     const body = await readBody(req);
+    const errors = validateContact(body);
+
+    if (errors.length > 0) {
+    return sendJson(res, 400, {
+        error: {
+            status: 400,
+            message: "Validation failed",
+            details: errors
+        }
+    });
+}
     const contacts = await readAll();
     const now = new Date().toISOString();
 
@@ -69,6 +81,17 @@ async function updateContact(req, res, id) {
     }
 
     const body = await readBody(req);
+    const errors = validateContact(body, req.method === 'PATCH');
+
+if (errors.length > 0) {
+    return sendJson(res, 400, {
+        error: {
+            status: 400,
+            message: "Validation failed",
+            details: errors
+        }
+    });
+}
     const old = contacts[index];
 
     const updated = {

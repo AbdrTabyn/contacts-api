@@ -1,4 +1,11 @@
-const { getContacts, getContact, createContact, updateContact, deleteContact } = require('./handlers');
+const {
+    getContacts,
+    getContact,
+    createContact,
+    updateContact,
+    deleteContact
+} = require('./handlers');
+
 const { sendJson } = require('./utils');
 
 async function router(req, res) {
@@ -27,9 +34,10 @@ async function router(req, res) {
     if (pathname === '/api/contacts' && method === 'GET') {
         return getContacts(req, res, url);
     }
+
     if (pathname === '/api/contacts' && method === 'POST') {
-    return createContact(req, res);
-}
+        return createContact(req, res);
+    }
 
     const match = pathname.match(/^\/api\/contacts\/([^/]+)$/);
     if (match && method === 'GET') {
@@ -37,12 +45,31 @@ async function router(req, res) {
     }
 
     if (match && (method === 'PUT' || method === 'PATCH')) {
-    return updateContact(req, res, match[1]);
-}
+        return updateContact(req, res, match[1]);
+    }
 
-if (match && method === 'DELETE') {
-    return deleteContact(req, res, match[1]);
-}
+    if (match && method === 'DELETE') {
+        return deleteContact(req, res, match[1]);
+    }
+
+    let allowed = null;
+    if (pathname === '/') {
+        allowed = 'GET';
+    } else if (pathname === '/api/contacts') {
+        allowed = 'GET, POST';
+    } else if (match) {
+        allowed = 'GET, PUT, PATCH, DELETE';
+    }
+
+    if (allowed) {
+        res.setHeader('Allow', allowed);
+        return sendJson(res, 405, {
+            error: {
+                status: 405,
+                message: "Method not allowed"
+            }
+        });
+    }
 
     sendJson(res, 404, {
         error: {

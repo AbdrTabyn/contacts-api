@@ -17,15 +17,22 @@ const server = http.createServer(async (req, res) => {
     try {
         await router(req, res);
     } catch (error) {
-        console.error(error);
-
-        sendJson(res, 500, {
+    if (error.status === 400) {
+        return sendJson(res, 400, {
             error: {
-                status: 500,
-                message: "Internal server error"
+                status: 400,
+                message: error.message
             }
         });
     }
+    console.error(error);
+    sendJson(res, 500, {
+        error: {
+            status: 500,
+            message: "Internal server error"
+        }
+    });
+}
 });
 
 server.listen(PORT, () => {
