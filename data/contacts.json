@@ -1,0 +1,47 @@
+[
+  {
+    "id": "a1000000-0000-4000-8000-000000000001",
+    "name": "Alikhan",
+    "email": "alikhan@example.com",
+    "phone": "+77010000001",
+    "group": "friends",
+    "createdAt": "2026-12-19T10:00:00.000Z",
+    "updatedAt": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000002",
+    "name": "Dias",
+    "email": "dias@example.com",
+    "phone": "+77010000002",
+    "group": "friends",
+    "createdAt": "2026-12-19T10:00:00.000Z",
+    "updatedAt": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000003",
+    "name": "Arman",
+    "email": "arman@example.com",
+    "phone": "+77010000003",
+    "group": "work",
+    "createdAt": "2026-12-19T10:00:00.000Z",
+    "updatedAt": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000004",
+    "name": "Aruzhan",
+    "email": "aruzhan@example.com",
+    "phone": "+77010000004",
+    "group": "family",
+    "createdAt": "2026-12-19T10:00:00.000Z",
+    "updatedAt": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000005",
+    "name": "Aidos",
+    "email": "aidos@example.com",
+    "phone": "+77010000005",
+    "group": "work",
+    "createdAt": "2026-12-19T10:00:00.000Z",
+    "updatedAt": "2026-12-19T10:00:00.000Z"
+  }
+]
