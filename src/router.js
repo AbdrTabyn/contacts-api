@@ -1,4 +1,4 @@
-const { getContacts, getContact, createContact, updateContact } = require('./handlers');
+const { getContacts, getContact, createContact, updateContact, deleteContact } = require('./handlers');
 const { sendJson } = require('./utils');
 
 async function router(req, res) {
@@ -35,9 +35,13 @@ async function router(req, res) {
     if (match && method === 'GET') {
         return getContact(req, res, match[1]);
     }
-    
+
     if (match && (method === 'PUT' || method === 'PATCH')) {
     return updateContact(req, res, match[1]);
+}
+
+if (match && method === 'DELETE') {
+    return deleteContact(req, res, match[1]);
 }
 
     sendJson(res, 404, {

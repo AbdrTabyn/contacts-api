@@ -86,9 +86,29 @@ async function updateContact(req, res, id) {
     sendJson(res, 200, { data: updated });
 }
 
+async function deleteContact(req, res, id) {
+    const contacts = await readAll();
+    const index = contacts.findIndex(c => c.id === id);
+
+    if (index === -1) {
+        return sendJson(res, 404, {
+            error: {
+                status: 404,
+                message: "Contact not found"
+            }
+        });
+    }
+    contacts.splice(index, 1);
+    await writeAll(contacts);
+
+    res.writeHead(204);
+    res.end();
+}
+
 module.exports = {
     getContacts,
     getContact,
     createContact,
-    updateContact
+    updateContact,
+    deleteContact
 };
